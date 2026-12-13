@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <main>
+      <div class="theme-control">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          Dark mode
+        </button>
+      </div>
+
+      <div data-include="/static/pages/login.html"></div>
+
+      <div id="app-content" hidden>
+        <header class="page-header">
+          <div>
+            <h1>Welcome, <span id="current-user"></span>!</h1>
+            <p>We’re glad you’re here. Share an idea or suggestion below.</p>
+            <button class="cat-site" id="cat-page-button" type="button">Visit the spinning cat</button>
+          </div>
+          <div class="account-controls">
+            <button class="theme-toggle" id="logout-button" type="button">Log out</button>
+          </div>
+        </header>
+
+        <div class="tab-interface">
+          <div class="tab-list" role="tablist" aria-label="Dashboard sections">
+            <button
+              id="chat-tab"
+              class="tab-button"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="chat-panel"
+              tabindex="0"
+            >Chat</button>
+            <button
+              id="suggestions-tab"
+              class="tab-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="suggestions-panel"
+              tabindex="-1"
+            >Suggestions</button>
+            <button
+              id="music-tab"
+              class="tab-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="music-panel"
+              tabindex="-1"
+            >Music</button>
+            <button
+              id="credits-tab"
+              class="tab-button"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="credits-panel"
+              tabindex="-1"
+            >Credits</button>
+          </div>
+          <div class="tab-panels">
+            <div data-include="/static/pages/suggestions.html"></div>
+            <div data-include="/static/pages/chat.html"></div>
+            <div data-include="/static/pages/music.html"></div>
+            <div data-include="/static/pages/credits.html"></div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/static/script.js?v=2"></script>
+  </body>
+</html>
